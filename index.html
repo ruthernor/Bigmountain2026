@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Big Mountain Village 2026 – ตารางเวที</title>
+<meta name="claude:search" content="ตารางการแสดง Big Mountain Village 2026 แบบโต้ตอบ วันที่ 12–13 ธันวาคม ครบ 6 เวที ดูไทม์ไลน์ตามวัน ค้นหาศิลปิน กรองเวที และกดดาวเพื่อจัดแผนของตัวเองพร้อมเตือนเวลาชนกัน เหมือนแอปไลน์อัปเทศกาลดนตรี">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF2EC;--fg:#1F3B2D;--mute:#5d7064;--card:#fff;--line:#cfd9d0;--sun:#F2C14E;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13221a;--fg:#e6efe8;--mute:#9db3a4;--card:#1c3025;--line:#2f4a3a}}
+:root[data-theme="dark"]{--bg:#13221a;--fg:#e6efe8;--mute:#9db3a4;--card:#1c3025;--line:#2f4a3a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Anuphan,"Noto Sans Thai",system-ui,sans-serif}
+header{padding:20px 16px 8px;max-width:1200px;margin:auto}
+h1{font-size:clamp(26px,5vw,44px);line-height:1.05;margin:0}h1 small{display:block;font-size:15px;font-weight:400;color:var(--mute);margin-top:6px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;max-width:1200px;margin:auto}
+button,input{font:inherit;color:inherit}
+.seg button,.chip{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip[aria-pressed=false]{opacity:.4}
+input{flex:1;min-width:180px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1200px;margin:auto;padding:0 16px}
+.grid{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.inner{position:relative;min-width:2600px}
+.row{display:flex;border-top:1px solid var(--line);height:84px}.row:first-child{border-top:0}
+.lab{width:110px;flex:none;padding:8px;font-weight:700;font-size:14px;position:sticky;left:0;background:var(--card);z-index:2;border-right:3px solid var(--c)}
+.lane{position:relative;flex:1}
+.ax{height:28px;position:relative;margin-left:110px;font-size:12px;color:var(--mute)}
+.ax span{position:absolute;top:6px;transform:translateX(-50%)}
+.s{position:absolute;top:6px;bottom:6px;border-radius:8px;background:color-mix(in srgb,var(--c) 9%,var(--card));border-left:4px solid color-mix(in srgb,var(--c) 45%,var(--card));padding:6px 8px;font-size:14px;display:flex;align-items:center;transition:background .2s,color .2s;overflow:hidden;cursor:pointer;text-align:left;border-top:0;border-right:0;border-bottom:0;line-height:1.25}
+.s b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}.s:hover{background:color-mix(in srgb,var(--c) 18%,var(--card))}.s.on{background:var(--c);border-left-color:var(--sun);color:#fff;box-shadow:0 2px 8px color-mix(in srgb,var(--c) 50%,transparent)}
+.s.dim{opacity:.18}
+h2{font-size:20px;margin:24px 0 8px}
+.plan{list-style:none;padding:0;margin:0 0 40px}.plan li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.plan time{width:110px;flex:none;color:var(--mute)}.warn{color:#c0392b;font-size:13px}
+.x{margin-left:auto;background:none;border:0;color:var(--mute);cursor:pointer}
+</style></head><body>
+<header><h1>Big Mountain Village 2026<small>12–13 ธันวาคม · 6 เวที · แตะโชว์เพื่อเพิ่มในแผนของคุณ</small></h1></header>
+<div class="bar"><div class="seg" id="days"><button data-d="0">เสาร์ 12</button> <button data-d="1">อาทิตย์ 13</button></div><input id="q" placeholder="ค้นหาศิลปิน…" type="search"></div>
+<div class="bar" id="chips"></div>
+<div class="wrap"><div class="grid"><div class="inner"><div class="ax" id="ax"></div><div id="rows"></div></div></div>
+<h2>แผนของฉัน</h2><ul class="plan" id="plan"></ul></div>
+<script>
+const D=[[1, "หมู่ 1", 0, "13:30", "14:00", "MOOMA"], [2, "หมู่ 1", 0, "14:15", "14:45", "รถสังกะสี"], [3, "หมู่ 1", 0, "15:00", "15:30", "หอมป้อมเป้อ"], [4, "หมู่ 1", 0, "15:45", "16:15", "DAISY"], [5, "หมู่ 1", 0, "16:30", "17:00", "BANANA JOGGING"], [6, "หมู่ 1", 0, "17:15", "18:15", "ครูตั้มสอนเต้น"], [7, "หมู่ 1", 0, "18:30", "19:00", "TRAINEE BLKGEM"], [8, "หมู่ 1", 0, "19:15", "19:45", "WAIT A SEC!"], [9, "หมู่ 1", 0, "20:00", "21:00", "SUANPLU CHORUS"], [10, "หมู่ 1", 0, "21:30", "22:30", "Karaoke"], [11, "หมู่ 1", 0, "23:00", "01:00", "SARAN x BLVCKHEART x THE BESTS x Z9 x 2T FLOW x P6ICK x 1ST x THAOWAN x 2K x SEA. x SEXSKI"], [12, "หมู่ 1", 1, "13:30", "14:00", "JOY WOY"], [13, "หมู่ 1", 1, "14:15", "14:45", "SECRET DISKETTE"], [14, "หมู่ 1", 1, "15:00", "15:30", "LOBSTER EVERYDAY"], [15, "หมู่ 1", 1, "15:45", "16:15", "LITTLE ANGELS"], [16, "หมู่ 1", 1, "16:30", "17:00", "FAUVIS"], [17, "หมู่ 1", 1, "17:15", "18:15", "ครูตั้มสอนเต้น"], [18, "หมู่ 1", 1, "18:30", "19:00", "SLAMDUCK"], [19, "หมู่ 1", 1, "19:15", "19:45", "MICMAC"], [20, "หมู่ 1", 1, "20:00", "20:30", "JUICY TOMATOES"], [21, "หมู่ 1", 1, "21:00", "22:00", "Karaoke feat. PALANG"], [22, "หมู่ 1", 1, "22:30", "23:00", "JOOX ORIGINAL 100 แรงม้า (J JAZZSPER x SPRITE)"], [23, "หมู่ 1", 1, "23:00", "01:00", "GUNNER x YOUNGGU x FIIXD x SPRITE x GUYGEEGEE x BIGSLP x MIXIEMIXX x JAYQ"], [24, "หมู่ 2", 0, "13:45", "14:15", "MURRPH"], [25, "หมู่ 2", 0, "14:30", "15:00", "SURFF"], [26, "หมู่ 2", 0, "15:30", "16:15", "ASIA7"], [27, "หมู่ 2", 0, "16:45", "17:30", "CAN'T BE BLUE (KR)"], [28, "หมู่ 2", 0, "18:00", "18:45", "JOKE ISCREAM"], [29, "หมู่ 2", 0, "19:15", "20:00", "AYLA's"], [30, "หมู่ 2", 0, "20:30", "21:15", "JAMES ALYN"], [31, "หมู่ 2", 0, "21:45", "22:30", "MAKARA"], [32, "หมู่ 2", 0, "23:00", "23:45", "JPBS"], [33, "หมู่ 2", 1, "13:30", "14:15", "BLACK MONKEY"], [34, "หมู่ 2", 1, "14:45", "15:30", "JOOX ORIGINAL 100 แรงม้า (FULL, ชะเอม BOVINI, เล็ก รัชเมศฐ์, แพร ชนา, ปลาย กนกพร)"], [35, "หมู่ 2", 1, "16:00", "16:45", "LANDOKMAI"], [36, "หมู่ 2", 1, "17:15", "17:55", "THE DINOSAUR'S SKIN (TW)"], [37, "หมู่ 2", 1, "18:25", "19:10", "เขียนไขและวานิช"], [38, "หมู่ 2", 1, "19:40", "20:25", "เล็ก รัชเมศฐ์"], [39, "หมู่ 2", 1, "20:55", "21:25", "GX (TW)"], [40, "หมู่ 2", 1, "21:55", "22:40", "คณะขวัญใจ"], [41, "หมู่ 2", 1, "23:10", "23:55", "MANUTSAWEE"], [42, "หมู่ 3", 0, "14:30", "15:15", "FOOL STEP"], [43, "หมู่ 3", 0, "15:55", "16:40", "FREEHAND"], [44, "หมู่ 3", 0, "17:20", "18:05", "PAPER PLANES"], [45, "หมู่ 3", 0, "18:45", "19:30", "RETROSPECT"], [46, "หมู่ 3", 0, "20:10", "20:55", "BOWKYLION"], [47, "หมู่ 3", 0, "21:35", "22:20", "NONT TANONT"], [48, "หมู่ 3", 0, "23:00", "00:00", "TAITOSMITH"], [49, "หมู่ 3", 1, "14:30", "15:15", "GOODMOOD"], [50, "หมู่ 3", 1, "15:55", "16:40", "TILLY BIRDS"], [51, "หมู่ 3", 1, "17:20", "18:05", "FLURE"], [52, "หมู่ 3", 1, "18:45", "19:30", "DAX ROCK RIDER"], [53, "หมู่ 3", 1, "20:10", "20:55", "INK WARUNTORN"], [54, "หมู่ 3", 1, "21:35", "22:20", "JOEY PHUWASIT"], [55, "หมู่ 3", 1, "23:00", "00:00", "BANK PREETI"], [56, "หมู่ 4", 0, "14:45", "15:30", "LOMOSONIC"], [57, "หมู่ 4", 0, "16:10", "16:55", "THE DARKEST ROMANCE"], [58, "หมู่ 4", 0, "17:35", "18:20", "PARADOX"], [59, "หมู่ 4", 0, "19:00", "19:45", "LITTLE JOHN"], [60, "หมู่ 4", 0, "20:25", "21:10", "4EVE"], [61, "หมู่ 4", 0, "21:50", "22:35", "YOUNGOHM"], [62, "หมู่ 4", 0, "23:15", "00:00", "SLOT MACHINE"], [63, "หมู่ 4", 1, "14:45", "15:30", "MILLI"], [64, "หมู่ 4", 1, "16:10", "16:55", "PERSES"], [65, "หมู่ 4", 1, "17:35", "18:20", "PIXXIE"], [66, "หมู่ 4", 1, "19:00", "20:00", "SWEET MULLET"], [67, "หมู่ 4", 1, "20:40", "21:25", "ฮาย อาภาพร นครสวรรค์"], [68, "หมู่ 4", 1, "22:05", "22:50", "JEFF SATUR"], [69, "หมู่ 4", 1, "23:30", "00:15", "POTATO"], [70, "หมู่ 5", 0, "14:15", "14:45", "FAVIQ"], [71, "หมู่ 5", 0, "15:15", "15:45", "ALALA"], [72, "หมู่ 5", 0, "16:25", "17:10", "MEYOU"], [73, "หมู่ 5", 0, "17:50", "18:35", "YEW"], [74, "หมู่ 5", 0, "19:15", "20:00", "PURPEECH"], [75, "หมู่ 5", 0, "20:40", "21:25", "PROXIE"], [76, "หมู่ 5", 0, "22:05", "23:05", "PUN"], [77, "หมู่ 5", 0, "23:45", "00:30", "THREE MAN DOWN"], [78, "หมู่ 5", 1, "14:45", "15:15", "IZ"], [79, "หมู่ 5", 1, "15:55", "16:15", "CLO'VER"], [80, "หมู่ 5", 1, "16:15", "16:40", "FELIZZ"], [81, "หมู่ 5", 1, "17:20", "18:05", "POLYCAT"], [82, "หมู่ 5", 1, "18:45", "19:30", "PHUWIN"], [83, "หมู่ 5", 1, "19:30", "20:15", "LYKN"], [84, "หมู่ 5", 1, "20:55", "21:40", "PALMY"], [85, "หมู่ 5", 1, "22:20", "23:05", "NENE ROYAL x OZONE BAND"], [86, "หมู่ 5", 1, "23:45", "00:30", "BIG ASS"], [87, "SILENCE DISCO", 0, "18:00", "19:30", "OTTO / JUIINT"], [88, "SILENCE DISCO", 0, "19:30", "21:00", "B-SET / OXYBOY"], [89, "SILENCE DISCO", 0, "21:00", "22:30", "OTTO / JUIINT"], [90, "SILENCE DISCO", 0, "22:30", "00:00", "B-SET / OXYBOY"], [91, "SILENCE DISCO", 1, "18:00", "19:30", "B-SET / OXYBOY"], [92, "SILENCE DISCO", 1, "19:30", "21:00", "OTTO / JUIINT"], [93, "SILENCE DISCO", 1, "21:00", "22:30", "B-SET / OXYBOY"], [94, "SILENCE DISCO", 1, "22:30", "00:00", "OTTO / JUIINT"]];const ST=["หมู่ 1","หมู่ 2","หมู่ 3","หมู่ 4","หมู่ 5","SILENCE DISCO"];
+const C=["#E07A2E","#2E86C1","#8E44AD","#27AE60","#D63384","#34495E"];
+const S0=13*60,SPAN=12.5*60;let day=0,q="",off=new Set(),fav=new Set();
+try{fav=new Set(JSON.parse(localStorage.getItem("bmv26")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("bmv26",JSON.stringify([...fav]))}catch(e){}};
+const m=t=>{let[h,i]=t.split(":").map(Number);if(h<12)h+=24;return h*60+i};
+const pct=x=>((x-S0)/SPAN*100)+"%";
+function render(){
+ document.querySelectorAll("#days button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===day));
+ let ax="";for(let h=13;h<=25;h++)ax+=`<span style="left:calc(${(h*60-S0)/SPAN} * (100% - 0px))">${String(h%24).padStart(2,"0")}:00</span>`;
+ document.getElementById("ax").innerHTML=ax;
+ document.getElementById("rows").innerHTML=ST.filter(s=>!off.has(s)).map(s=>{const c=C[ST.indexOf(s)];
+  return `<div class="row" style="--c:${c}"><div class="lab">${s}</div><div class="lane">`+D.filter(r=>r[1]===s&&r[2]===day).map(r=>{
+   const a=m(r[3]),b=m(r[4]),hit=!q||r[5].toLowerCase().includes(q);
+   return `<button class="s${fav.has(r[0])?" on":""}${hit?"":" dim"}" style="left:${pct(a)};width:calc(${(b-a)/SPAN*100}% - 3px)" data-id="${r[0]}" title="${r[5]} ${r[3]}–${r[4]}"><b>${r[5]}</b></button>`}).join("")+"</div></div>"}).join("");
+ const P=D.filter(r=>fav.has(r[0])).sort((x,y)=>x[2]-y[2]||m(x[3])-m(y[3]));
+ document.getElementById("plan").innerHTML=P.length?P.map((r,i)=>{const p=P[i-1],clash=p&&p[2]===r[2]&&m(r[3])<m(p[4]);
+  return `<li><time>${r[2]?"อา.":"ส."} ${r[3]}–${r[4]}</time><span><b>${r[5]}</b> · ${r[1]}${clash?`<br><span class="warn">ชนเวลากับ ${p[5]}</span>`:""}</span><button class="x" data-id="${r[0]}" aria-label="เอาออก">✕</button></li>`}).join(""):"<li>ยังไม่มีโชว์ในแผน แตะบล็อกในตารางเพื่อเพิ่ม</li>";
+}
+document.getElementById("chips").innerHTML=ST.map((s,i)=>`<button class="chip" aria-pressed="true" style="border-left:6px solid ${C[i]}" data-s="${s}">${s}</button>`).join("");
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.d){day=+t.dataset.d}else if(t.dataset.s){const s=t.dataset.s;off.has(s)?off.delete(s):off.add(s);t.setAttribute("aria-pressed",!off.has(s))}
+ else if(t.dataset.id){const id=+t.dataset.id;fav.has(id)?fav.delete(id):fav.add(id);save()}else return;render()});
+document.getElementById("q").oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
+render();
+</script></body></html>
