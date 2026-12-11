@@ -86,9 +86,9 @@ async function act(a){
  if(a==="import"){fav=new Set(shared);save();shared=null;clearHash();msg("บันทึกเป็นแผนของคุณแล้ว")}
  if(a==="mine"){shared=null;clearHash();msg("")}
 const ERR={pin:"PIN ไม่ถูกต้อง",pin_format:"PIN ต้องเป็นตัวเลข 4–6 หลัก",notfound:"ไม่พบแผนนี้แล้ว"};
- const post=async b=>(await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(b)})).json();
+ const post=async b=>{const t=await(await fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(b)})).text();try{return JSON.parse(t)}catch(e){throw new Error(/<title>([^<]*)/.exec(t)?.[1]||"Apps Script ไม่ได้ตอบกลับเป็น JSON")}};
  if(a==="pub"){const n=$("nm").value.trim(),pin=$("pin").value.trim();if(!n)return pmsg("พิมพ์ชื่อก่อนบันทึก");if(!fav.size)return pmsg("ยังไม่มีโชว์ในแผน");if(!/^\d{4,6}$/.test(pin))return pmsg(ERR.pin_format);if(!ready())return pmsg("SCRIPT_URL ยังไม่ถูกต้อง ต้องเป็น URL ของ Web app ที่ลงท้าย /exec");
-  pmsg("กำลังบันทึก…");try{const r=await post({action:"save",name:n,pin,ids:[...fav]});if(!r.ok)return pmsg(ERR[r.error]||"บันทึกไม่สำเร็จ");try{localStorage.setItem("bmv26name",n)}catch(e){}pmsg("บันทึกแล้วในชื่อ “"+n+"” ใช้ PIN นี้เมื่อจะแก้ไขหรือลบ");loadAll()}catch(e){pmsg("บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง")}return}
+  pmsg("กำลังบันทึก…");try{const r=await post({action:"save",name:n,pin,ids:[...fav]});if(!r.ok)return pmsg(ERR[r.error]||("บันทึกไม่สำเร็จ: "+(r.detail||r.error)));try{localStorage.setItem("bmv26name",n)}catch(e){}pmsg("บันทึกแล้วในชื่อ “"+n+"” ใช้ PIN นี้เมื่อจะแก้ไขหรือลบ");loadAll()}catch(e){pmsg("บันทึกไม่สำเร็จ: เชื่อมต่อ Apps Script ไม่ได้ ("+(e&&e.message||e)+") — เช็กว่า Deploy เป็น Web app, Who has access = Anyone และเป็นเวอร์ชันล่าสุด")}return}
  if(a==="edit"){fav=new Set(shared);save();$("nm").value=sharedName;shared=null;sharedName=null;clearHash();msg("โหลดแผนมาแก้แล้ว แตะโชว์ในตารางเพื่อเพิ่มหรือเอาออก แล้วใส่ PIN กด “บันทึก / อัปเดตแผน” ด้านล่าง")}
  if(a==="del")delAsk=true;
  if(a==="delno")delAsk=false;
